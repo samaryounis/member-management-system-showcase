@@ -1,0 +1,2521 @@
+{
+ "source": {
+  "list": "CAPMAS (الجهاز المركزي للتعبئة العامة والإحصاء) second-level units, as published by UN OCHA: \"Egypt - Subnational Administrative Boundaries\" (COD-AB), version 01, valid from 2025-04-17, licence CC BY-IGO",
+  "url": "https://data.humdata.org/dataset/cod-ab-egy",
+  "downloaded": "2026-12-09",
+  "arabicNamesAndTypes": "The source has English names only and no unit type. Arabic names and the مركز / قسم / مدينة labels were added by hand, cross-checked against Wikidata Arabic labels and types where Wikidata has the unit. Entries marked review:true are uncertain.",
+  "excluded": "\"Zemam Out\" (census areas outside the inhabited boundary, not an administrative unit) and the separate \"Hala'ib Triangle\" entry (حلايب is already listed under البحر الأحمر)."
+ },
+ "governorates": [
+  {
+   "code": "EGY.001",
+   "name": "القاهرة",
+   "nameEn": "Cairo",
+   "units": [
+    {
+     "code": "EGY.001.020",
+     "type": "QISM",
+     "name": "الأزبكية",
+     "nameEn": "Al Azbakia"
+    },
+    {
+     "code": "EGY.001.031",
+     "type": "QISM",
+     "name": "الأميرية",
+     "nameEn": "Al Amiriyyah"
+    },
+    {
+     "code": "EGY.001.007",
+     "type": "QISM",
+     "name": "البساتين",
+     "nameEn": "Al Bsateen"
+    },
+    {
+     "code": "EGY.001.001",
+     "type": "QISM",
+     "name": "التبين",
+     "nameEn": "Al Tebin"
+    },
+    {
+     "code": "EGY.001.022",
+     "type": "QISM",
+     "name": "الجمالية",
+     "nameEn": "Al Gmalya"
+    },
+    {
+     "code": "EGY.001.011",
+     "type": "QISM",
+     "name": "الخليفة",
+     "nameEn": "Al Khalifa"
+    },
+    {
+     "code": "EGY.001.014",
+     "type": "QISM",
+     "name": "الدرب الأحمر",
+     "nameEn": "Al Dareb Al Ahmer"
+    },
+    {
+     "code": "EGY.001.030",
+     "type": "QISM",
+     "name": "الزاوية الحمراء",
+     "nameEn": "Al Zawia Al Hamraa"
+    },
+    {
+     "code": "EGY.001.018",
+     "type": "QISM",
+     "name": "الزمالك",
+     "nameEn": "Zamalik"
+    },
+    {
+     "code": "EGY.001.032",
+     "type": "QISM",
+     "name": "الزيتون",
+     "nameEn": "Al Zitoun"
+    },
+    {
+     "code": "EGY.001.029",
+     "type": "QISM",
+     "name": "الساحل",
+     "nameEn": "Al Sahel"
+    },
+    {
+     "code": "EGY.001.010",
+     "type": "QISM",
+     "name": "السيدة زينب",
+     "nameEn": "Al Saida Zenib"
+    },
+    {
+     "code": "EGY.001.026",
+     "type": "QISM",
+     "name": "الشرابية",
+     "nameEn": "Al Sharabia"
+    },
+    {
+     "code": "EGY.001.023",
+     "type": "QISM",
+     "name": "الظاهر",
+     "nameEn": "Al Daher"
+    },
+    {
+     "code": "EGY.001.035",
+     "type": "QISM",
+     "name": "المرج",
+     "nameEn": "Al Mareg"
+    },
+    {
+     "code": "EGY.001.033",
+     "type": "QISM",
+     "name": "المطرية",
+     "nameEn": "Al Matrya"
+    },
+    {
+     "code": "EGY.001.006",
+     "type": "QISM",
+     "name": "المعادي",
+     "nameEn": "Maadi"
+    },
+    {
+     "code": "EGY.001.003",
+     "type": "QISM",
+     "name": "المعصرة",
+     "nameEn": "Al Maasarah"
+    },
+    {
+     "code": "EGY.001.012",
+     "type": "QISM",
+     "name": "المقطم",
+     "nameEn": "Mokattam"
+    },
+    {
+     "code": "EGY.001.015",
+     "type": "QISM",
+     "name": "الموسكي",
+     "nameEn": "Al Mouski"
+    },
+    {
+     "code": "EGY.001.038",
+     "type": "QISM",
+     "name": "النزهة",
+     "nameEn": "Al Nozha"
+    },
+    {
+     "code": "EGY.001.024",
+     "type": "QISM",
+     "name": "الوايلي",
+     "nameEn": "Al Wayli"
+    },
+    {
+     "code": "EGY.001.036",
+     "type": "QISM",
+     "name": "أول السلام",
+     "nameEn": "First Al Salam"
+    },
+    {
+     "code": "EGY.001.042",
+     "type": "QISM",
+     "name": "أول القاهرة الجديدة",
+     "nameEn": "First New Cairo"
+    },
+    {
+     "code": "EGY.001.040",
+     "type": "QISM",
+     "name": "أول مدينة نصر",
+     "nameEn": "First Nasr City"
+    },
+    {
+     "code": "EGY.001.021",
+     "type": "QISM",
+     "name": "باب الشعرية",
+     "nameEn": "Bab Al Sharia"
+    },
+    {
+     "code": "EGY.001.019",
+     "type": "QISM",
+     "name": "بولاق",
+     "nameEn": "Bollaq"
+    },
+    {
+     "code": "EGY.001.044",
+     "type": "QISM",
+     "name": "ثالث القاهرة الجديدة",
+     "nameEn": "Third New Cairo"
+    },
+    {
+     "code": "EGY.001.037",
+     "type": "QISM",
+     "name": "ثان السلام",
+     "nameEn": "Second Al Salam"
+    },
+    {
+     "code": "EGY.001.043",
+     "type": "QISM",
+     "name": "ثان القاهرة الجديدة",
+     "nameEn": "Second New Cairo"
+    },
+    {
+     "code": "EGY.001.041",
+     "type": "QISM",
+     "name": "ثان مدينة نصر",
+     "nameEn": "Second Nasr City"
+    },
+    {
+     "code": "EGY.001.025",
+     "type": "QISM",
+     "name": "حدائق القبة",
+     "nameEn": "Hadeak Al Koba"
+    },
+    {
+     "code": "EGY.001.002",
+     "type": "QISM",
+     "name": "حلوان",
+     "nameEn": "Helwan"
+    },
+    {
+     "code": "EGY.001.008",
+     "type": "QISM",
+     "name": "دار السلام",
+     "nameEn": "Dar Alsalam"
+    },
+    {
+     "code": "EGY.001.028",
+     "type": "QISM",
+     "name": "روض الفرج",
+     "nameEn": "Rod El Farag"
+    },
+    {
+     "code": "EGY.001.027",
+     "type": "QISM",
+     "name": "شبرا",
+     "nameEn": "Shubra"
+    },
+    {
+     "code": "EGY.001.005",
+     "type": "QISM",
+     "name": "طرة",
+     "nameEn": "Tora"
+    },
+    {
+     "code": "EGY.001.016",
+     "type": "QISM",
+     "name": "عابدين",
+     "nameEn": "Abdeen"
+    },
+    {
+     "code": "EGY.001.034",
+     "type": "QISM",
+     "name": "عين شمس",
+     "nameEn": "Ein Shams"
+    },
+    {
+     "code": "EGY.001.017",
+     "type": "QISM",
+     "name": "قصر النيل",
+     "nameEn": "Qasr El Nil"
+    },
+    {
+     "code": "EGY.001.039",
+     "type": "QISM",
+     "name": "مصر الجديدة",
+     "nameEn": "Masr Al Jadidah"
+    },
+    {
+     "code": "EGY.001.009",
+     "type": "QISM",
+     "name": "مصر القديمة",
+     "nameEn": "Masr Al Kadima"
+    },
+    {
+     "code": "EGY.001.013",
+     "type": "QISM",
+     "name": "منشأة ناصر",
+     "nameEn": "Mansheat Nasr"
+    },
+    {
+     "code": "EGY.001.004",
+     "type": "CITY",
+     "name": "15 مايو",
+     "nameEn": "15-May",
+     "review": true
+    },
+    {
+     "code": "EGY.001.045",
+     "type": "CITY",
+     "name": "الشروق",
+     "nameEn": "Al Shrouk",
+     "review": true
+    },
+    {
+     "code": "EGY.001.046",
+     "type": "CITY",
+     "name": "بدر",
+     "nameEn": "Badr",
+     "review": true
+    }
+   ]
+  },
+  {
+   "code": "EGY.002",
+   "name": "الإسكندرية",
+   "nameEn": "Alexandria",
+   "units": [
+    {
+     "code": "EGY.002.017",
+     "type": "MARKAZ",
+     "name": "برج العرب",
+     "nameEn": "Borg Alarab",
+     "review": true
+    },
+    {
+     "code": "EGY.002.012",
+     "type": "QISM",
+     "name": "الجمرك",
+     "nameEn": "El Gomrok"
+    },
+    {
+     "code": "EGY.002.014",
+     "type": "QISM",
+     "name": "الدخيلة",
+     "nameEn": "Al Dakhilah"
+    },
+    {
+     "code": "EGY.002.019",
+     "type": "QISM",
+     "name": "الساحل الشمالي",
+     "nameEn": "North Coast"
+    },
+    {
+     "code": "EGY.002.007",
+     "type": "QISM",
+     "name": "العطارين",
+     "nameEn": "Al Atraeen"
+    },
+    {
+     "code": "EGY.002.010",
+     "type": "QISM",
+     "name": "اللبان",
+     "nameEn": "Al Laban"
+    },
+    {
+     "code": "EGY.002.011",
+     "type": "QISM",
+     "name": "المنشية",
+     "nameEn": "El Mansheya"
+    },
+    {
+     "code": "EGY.002.003",
+     "type": "QISM",
+     "name": "أول الرمل",
+     "nameEn": "First Al Ramel"
+    },
+    {
+     "code": "EGY.002.015",
+     "type": "QISM",
+     "name": "أول العامرية",
+     "nameEn": "First Al Ameria"
+    },
+    {
+     "code": "EGY.002.001",
+     "type": "QISM",
+     "name": "أول المنتزه",
+     "nameEn": "First Al Montaza"
+    },
+    {
+     "code": "EGY.002.006",
+     "type": "QISM",
+     "name": "باب شرقي",
+     "nameEn": "Bab Shareq"
+    },
+    {
+     "code": "EGY.002.004",
+     "type": "QISM",
+     "name": "ثان الرمل",
+     "nameEn": "Second Al Raml"
+    },
+    {
+     "code": "EGY.002.016",
+     "type": "QISM",
+     "name": "ثان العامرية",
+     "nameEn": "Second Al Ameria"
+    },
+    {
+     "code": "EGY.002.002",
+     "type": "QISM",
+     "name": "ثان المنتزه",
+     "nameEn": "Second Al Montaza"
+    },
+    {
+     "code": "EGY.002.005",
+     "type": "QISM",
+     "name": "سيدي جابر",
+     "nameEn": "Sidi Gaber"
+    },
+    {
+     "code": "EGY.002.009",
+     "type": "QISM",
+     "name": "كرموز",
+     "nameEn": "Karmouz"
+    },
+    {
+     "code": "EGY.002.008",
+     "type": "QISM",
+     "name": "محرم بك",
+     "nameEn": "Moharem Bik"
+    },
+    {
+     "code": "EGY.002.013",
+     "type": "QISM",
+     "name": "مينا البصل",
+     "nameEn": "Mina El Basal"
+    },
+    {
+     "code": "EGY.002.018",
+     "type": "CITY",
+     "name": "برج العرب الجديدة",
+     "nameEn": "New Borg Alarab City"
+    }
+   ]
+  },
+  {
+   "code": "EGY.003",
+   "name": "بورسعيد",
+   "nameEn": "Port Said",
+   "units": [
+    {
+     "code": "EGY.003.012",
+     "type": "QISM",
+     "name": "الدائرة الجمركية",
+     "nameEn": "Aldaayira Aljamrikayuh"
+    },
+    {
+     "code": "EGY.003.005",
+     "type": "QISM",
+     "name": "الزهور",
+     "nameEn": "Al Zohour"
+    },
+    {
+     "code": "EGY.003.001",
+     "type": "QISM",
+     "name": "الشرق",
+     "nameEn": "Al Sharq"
+    },
+    {
+     "code": "EGY.003.004",
+     "type": "QISM",
+     "name": "الضواحي",
+     "nameEn": "Al Dwahi"
+    },
+    {
+     "code": "EGY.003.002",
+     "type": "QISM",
+     "name": "العرب",
+     "nameEn": "El Arab"
+    },
+    {
+     "code": "EGY.003.003",
+     "type": "QISM",
+     "name": "المناخ",
+     "nameEn": "Al Manakh"
+    },
+    {
+     "code": "EGY.003.006",
+     "type": "QISM",
+     "name": "المناصرة",
+     "nameEn": "Al Mansera"
+    },
+    {
+     "code": "EGY.003.007",
+     "type": "QISM",
+     "name": "أول الجنوب",
+     "nameEn": "First Al Ganoub"
+    },
+    {
+     "code": "EGY.003.009",
+     "type": "QISM",
+     "name": "أول بورفؤاد",
+     "nameEn": "First Port Fuad"
+    },
+    {
+     "code": "EGY.003.008",
+     "type": "QISM",
+     "name": "ثان الجنوب",
+     "nameEn": "Second Al Ganoub"
+    },
+    {
+     "code": "EGY.003.010",
+     "type": "QISM",
+     "name": "ثان بورفؤاد",
+     "nameEn": "Second Port Fuad"
+    },
+    {
+     "code": "EGY.003.011",
+     "type": "QISM",
+     "name": "شرق التفريعة",
+     "nameEn": "Shareq Al Tafreaa"
+    }
+   ]
+  },
+  {
+   "code": "EGY.004",
+   "name": "السويس",
+   "nameEn": "Suez",
+   "units": [
+    {
+     "code": "EGY.004.002",
+     "type": "QISM",
+     "name": "الأربعين",
+     "nameEn": "Al Arbeen"
+    },
+    {
+     "code": "EGY.004.005",
+     "type": "QISM",
+     "name": "الجناين",
+     "nameEn": "Al Gnayen"
+    },
+    {
+     "code": "EGY.004.001",
+     "type": "QISM",
+     "name": "السويس",
+     "nameEn": "Suez"
+    },
+    {
+     "code": "EGY.004.006",
+     "type": "QISM",
+     "name": "شرطة الميناء",
+     "nameEn": "Shorta El Mina"
+    },
+    {
+     "code": "EGY.004.003",
+     "type": "QISM",
+     "name": "عتاقة",
+     "nameEn": "Ataka"
+    },
+    {
+     "code": "EGY.004.004",
+     "type": "QISM",
+     "name": "فيصل",
+     "nameEn": "Faisel"
+    }
+   ]
+  },
+  {
+   "code": "EGY.005",
+   "name": "دمياط",
+   "nameEn": "Damietta",
+   "units": [
+    {
+     "code": "EGY.005.005",
+     "type": "MARKAZ",
+     "name": "الزرقا",
+     "nameEn": "Al Zorka"
+    },
+    {
+     "code": "EGY.005.011",
+     "type": "MARKAZ",
+     "name": "السرو",
+     "nameEn": "Alsuruw",
+     "review": true
+    },
+    {
+     "code": "EGY.005.003",
+     "type": "MARKAZ",
+     "name": "دمياط",
+     "nameEn": "Damietta"
+    },
+    {
+     "code": "EGY.005.004",
+     "type": "MARKAZ",
+     "name": "فارسكور",
+     "nameEn": "Faraskour"
+    },
+    {
+     "code": "EGY.005.007",
+     "type": "MARKAZ",
+     "name": "كفر البطيخ",
+     "nameEn": "Kafr El Batikh"
+    },
+    {
+     "code": "EGY.005.006",
+     "type": "MARKAZ",
+     "name": "كفر سعد",
+     "nameEn": "Kafr Saad"
+    },
+    {
+     "code": "EGY.005.001",
+     "type": "QISM",
+     "name": "أول دمياط",
+     "nameEn": "First Damietta"
+    },
+    {
+     "code": "EGY.005.002",
+     "type": "QISM",
+     "name": "ثان دمياط",
+     "nameEn": "Second Damietta"
+    },
+    {
+     "code": "EGY.005.010",
+     "type": "QISM",
+     "name": "رأس البر",
+     "nameEn": "Ras El Bar"
+    },
+    {
+     "code": "EGY.005.009",
+     "type": "QISM",
+     "name": "شرطة ميناء دمياط",
+     "nameEn": "Shorta Al Mina New Damietta",
+     "review": true
+    },
+    {
+     "code": "EGY.005.008",
+     "type": "CITY",
+     "name": "دمياط الجديدة",
+     "nameEn": "New Damietta City"
+    }
+   ]
+  },
+  {
+   "code": "EGY.006",
+   "name": "الدقهلية",
+   "nameEn": "Dakahlia",
+   "units": [
+    {
+     "code": "EGY.006.004",
+     "type": "MARKAZ",
+     "name": "أجا",
+     "nameEn": "Aga"
+    },
+    {
+     "code": "EGY.006.015",
+     "type": "MARKAZ",
+     "name": "الجمالية",
+     "nameEn": "Gamaleya"
+    },
+    {
+     "code": "EGY.006.007",
+     "type": "MARKAZ",
+     "name": "السنبلاوين",
+     "nameEn": "El Senbellawein"
+    },
+    {
+     "code": "EGY.006.017",
+     "type": "MARKAZ",
+     "name": "المطرية",
+     "nameEn": "Matrya"
+    },
+    {
+     "code": "EGY.006.016",
+     "type": "MARKAZ",
+     "name": "المنزلة",
+     "nameEn": "Al Manzalah"
+    },
+    {
+     "code": "EGY.006.003",
+     "type": "MARKAZ",
+     "name": "المنصورة",
+     "nameEn": "Mansoura"
+    },
+    {
+     "code": "EGY.006.022",
+     "type": "MARKAZ",
+     "name": "بلقاس",
+     "nameEn": "Belkas"
+    },
+    {
+     "code": "EGY.006.009",
+     "type": "MARKAZ",
+     "name": "بني عبيد",
+     "nameEn": "Bani Ebeid"
+    },
+    {
+     "code": "EGY.006.008",
+     "type": "MARKAZ",
+     "name": "تمي الأمديد",
+     "nameEn": "Tami Al Amdid"
+    },
+    {
+     "code": "EGY.006.011",
+     "type": "MARKAZ",
+     "name": "دكرنس",
+     "nameEn": "Dekrness"
+    },
+    {
+     "code": "EGY.006.018",
+     "type": "MARKAZ",
+     "name": "شربين",
+     "nameEn": "Shrbeen"
+    },
+    {
+     "code": "EGY.006.020",
+     "type": "MARKAZ",
+     "name": "طلخا",
+     "nameEn": "Talkha"
+    },
+    {
+     "code": "EGY.006.010",
+     "type": "MARKAZ",
+     "name": "محلة دمنة",
+     "nameEn": "Mehlet Demnah"
+    },
+    {
+     "code": "EGY.006.012",
+     "type": "MARKAZ",
+     "name": "منية النصر",
+     "nameEn": "Menyet El Nasr"
+    },
+    {
+     "code": "EGY.006.014",
+     "type": "MARKAZ",
+     "name": "ميت سلسيل",
+     "nameEn": "Meet Salseel"
+    },
+    {
+     "code": "EGY.006.006",
+     "type": "MARKAZ",
+     "name": "ميت غمر",
+     "nameEn": "Meet Ghamr"
+    },
+    {
+     "code": "EGY.006.021",
+     "type": "MARKAZ",
+     "name": "نبروه",
+     "nameEn": "Nabrouh"
+    },
+    {
+     "code": "EGY.006.013",
+     "type": "QISM",
+     "name": "الكردي",
+     "nameEn": "El Kordy"
+    },
+    {
+     "code": "EGY.006.001",
+     "type": "QISM",
+     "name": "أول المنصورة",
+     "nameEn": "Kesm First Mansoura"
+    },
+    {
+     "code": "EGY.006.002",
+     "type": "QISM",
+     "name": "ثان المنصورة",
+     "nameEn": "Kesm Second Mansoura"
+    },
+    {
+     "code": "EGY.006.019",
+     "type": "QISM",
+     "name": "جمصة",
+     "nameEn": "Kesm Gamash"
+    },
+    {
+     "code": "EGY.006.005",
+     "type": "QISM",
+     "name": "ميت غمر",
+     "nameEn": "Kesm Meet Ghamr"
+    }
+   ]
+  },
+  {
+   "code": "EGY.007",
+   "name": "الشرقية",
+   "nameEn": "Sharqia",
+   "units": [
+    {
+     "code": "EGY.007.010",
+     "type": "MARKAZ",
+     "name": "أبو حماد",
+     "nameEn": "Abu Hamad"
+    },
+    {
+     "code": "EGY.007.014",
+     "type": "MARKAZ",
+     "name": "أبو كبير",
+     "nameEn": "Abu Kbeer"
+    },
+    {
+     "code": "EGY.007.013",
+     "type": "MARKAZ",
+     "name": "الإبراهيمية",
+     "nameEn": "Al Ibrahemeah"
+    },
+    {
+     "code": "EGY.007.019",
+     "type": "MARKAZ",
+     "name": "الحسينية",
+     "nameEn": "Al Housinia"
+    },
+    {
+     "code": "EGY.007.003",
+     "type": "MARKAZ",
+     "name": "الزقازيق",
+     "nameEn": "Al Zakazeek"
+    },
+    {
+     "code": "EGY.007.016",
+     "type": "MARKAZ",
+     "name": "أولاد صقر",
+     "nameEn": "Awlad Sakr"
+    },
+    {
+     "code": "EGY.007.007",
+     "type": "MARKAZ",
+     "name": "بلبيس",
+     "nameEn": "Belbes"
+    },
+    {
+     "code": "EGY.007.012",
+     "type": "MARKAZ",
+     "name": "ديرب نجم",
+     "nameEn": "Derb Negm"
+    },
+    {
+     "code": "EGY.007.017",
+     "type": "MARKAZ",
+     "name": "صان الحجر",
+     "nameEn": "San Al Hagar"
+    },
+    {
+     "code": "EGY.007.021",
+     "type": "MARKAZ",
+     "name": "فاقوس",
+     "nameEn": "Faqous"
+    },
+    {
+     "code": "EGY.007.015",
+     "type": "MARKAZ",
+     "name": "كفر صقر",
+     "nameEn": "Kafr Saqr"
+    },
+    {
+     "code": "EGY.007.006",
+     "type": "MARKAZ",
+     "name": "مشتول السوق",
+     "nameEn": "Mashtoul Al Souk"
+    },
+    {
+     "code": "EGY.007.018",
+     "type": "MARKAZ",
+     "name": "منشأة أبو عمر",
+     "nameEn": "Monshaat Abou Omar",
+     "review": true
+    },
+    {
+     "code": "EGY.007.005",
+     "type": "MARKAZ",
+     "name": "منيا القمح",
+     "nameEn": "Menia Al Kamah"
+    },
+    {
+     "code": "EGY.007.011",
+     "type": "MARKAZ",
+     "name": "ههيا",
+     "nameEn": "Hihia"
+    },
+    {
+     "code": "EGY.007.023",
+     "type": "QISM",
+     "name": "الصالحية الجديدة",
+     "nameEn": "Kesm New Salhia"
+    },
+    {
+     "code": "EGY.007.022",
+     "type": "QISM",
+     "name": "القرين",
+     "nameEn": "Kesm Al Qareen"
+    },
+    {
+     "code": "EGY.007.004",
+     "type": "QISM",
+     "name": "القنايات",
+     "nameEn": "Kesm Al Qanayat"
+    },
+    {
+     "code": "EGY.007.001",
+     "type": "QISM",
+     "name": "أول الزقازيق",
+     "nameEn": "First Zakzeeq"
+    },
+    {
+     "code": "EGY.007.008",
+     "type": "QISM",
+     "name": "أول العاشر من رمضان",
+     "nameEn": "First 10Th Ramdan"
+    },
+    {
+     "code": "EGY.007.002",
+     "type": "QISM",
+     "name": "ثان الزقازيق",
+     "nameEn": "Second Zakzeeq"
+    },
+    {
+     "code": "EGY.007.009",
+     "type": "QISM",
+     "name": "ثان العاشر من رمضان",
+     "nameEn": "Second 10Th Ramdan"
+    },
+    {
+     "code": "EGY.007.020",
+     "type": "QISM",
+     "name": "فاقوس",
+     "nameEn": "Kesm Faqous"
+    }
+   ]
+  },
+  {
+   "code": "EGY.008",
+   "name": "القليوبية",
+   "nameEn": "Qalyubia",
+   "units": [
+    {
+     "code": "EGY.008.015",
+     "type": "MARKAZ",
+     "name": "الخانكة",
+     "nameEn": "Al Khanka"
+    },
+    {
+     "code": "EGY.008.007",
+     "type": "MARKAZ",
+     "name": "القناطر الخيرية",
+     "nameEn": "Al Qanatir Al Khayriyyah"
+    },
+    {
+     "code": "EGY.008.003",
+     "type": "MARKAZ",
+     "name": "بنها",
+     "nameEn": "Banha"
+    },
+    {
+     "code": "EGY.008.013",
+     "type": "MARKAZ",
+     "name": "شبين القناطر",
+     "nameEn": "Shbeen Al Kanater"
+    },
+    {
+     "code": "EGY.008.005",
+     "type": "MARKAZ",
+     "name": "طوخ",
+     "nameEn": "Tokh"
+    },
+    {
+     "code": "EGY.008.009",
+     "type": "MARKAZ",
+     "name": "قليوب",
+     "nameEn": "Qaluoib"
+    },
+    {
+     "code": "EGY.008.004",
+     "type": "MARKAZ",
+     "name": "كفر شكر",
+     "nameEn": "Kafr Shokr"
+    },
+    {
+     "code": "EGY.008.014",
+     "type": "QISM",
+     "name": "الخانكة",
+     "nameEn": "Kesm Al Khanka"
+    },
+    {
+     "code": "EGY.008.012",
+     "type": "QISM",
+     "name": "الخصوص",
+     "nameEn": "Al Khsous"
+    },
+    {
+     "code": "EGY.008.001",
+     "type": "QISM",
+     "name": "أول بنها",
+     "nameEn": "Kesm First Banha"
+    },
+    {
+     "code": "EGY.008.010",
+     "type": "QISM",
+     "name": "أول شبرا الخيمة",
+     "nameEn": "First Shubra Al Khaymah"
+    },
+    {
+     "code": "EGY.008.002",
+     "type": "QISM",
+     "name": "ثان بنها",
+     "nameEn": "Kesm Second Banha"
+    },
+    {
+     "code": "EGY.008.011",
+     "type": "QISM",
+     "name": "ثان شبرا الخيمة",
+     "nameEn": "Second Shubra Al Khaymah"
+    },
+    {
+     "code": "EGY.008.008",
+     "type": "QISM",
+     "name": "قليوب",
+     "nameEn": "Kesm Qaluoib"
+    },
+    {
+     "code": "EGY.008.006",
+     "type": "QISM",
+     "name": "قها",
+     "nameEn": "Kesm Qaha"
+    },
+    {
+     "code": "EGY.008.016",
+     "type": "CITY",
+     "name": "العبور",
+     "nameEn": "Al Obour",
+     "review": true
+    }
+   ]
+  },
+  {
+   "code": "EGY.009",
+   "name": "كفر الشيخ",
+   "nameEn": "Kafr El Sheikh",
+   "units": [
+    {
+     "code": "EGY.009.008",
+     "type": "MARKAZ",
+     "name": "البرلس",
+     "nameEn": "Al Borlous"
+    },
+    {
+     "code": "EGY.009.005",
+     "type": "MARKAZ",
+     "name": "الحامول",
+     "nameEn": "Al Hamoul"
+    },
+    {
+     "code": "EGY.009.004",
+     "type": "MARKAZ",
+     "name": "الرياض",
+     "nameEn": "Al Ryad"
+    },
+    {
+     "code": "EGY.009.007",
+     "type": "MARKAZ",
+     "name": "بيلا",
+     "nameEn": "Bella"
+    },
+    {
+     "code": "EGY.009.013",
+     "type": "MARKAZ",
+     "name": "دسوق",
+     "nameEn": "Desouk"
+    },
+    {
+     "code": "EGY.009.011",
+     "type": "MARKAZ",
+     "name": "سيدي سالم",
+     "nameEn": "Sidi Salim"
+    },
+    {
+     "code": "EGY.009.010",
+     "type": "MARKAZ",
+     "name": "فوه",
+     "nameEn": "Fouh"
+    },
+    {
+     "code": "EGY.009.014",
+     "type": "MARKAZ",
+     "name": "قلين",
+     "nameEn": "Qleen"
+    },
+    {
+     "code": "EGY.009.003",
+     "type": "MARKAZ",
+     "name": "كفر الشيخ",
+     "nameEn": "Kafr El Sheikh"
+    },
+    {
+     "code": "EGY.009.009",
+     "type": "MARKAZ",
+     "name": "مطوبس",
+     "nameEn": "Motobes"
+    },
+    {
+     "code": "EGY.009.001",
+     "type": "QISM",
+     "name": "أول كفر الشيخ",
+     "nameEn": "Kesm First Kafr El Sheikh"
+    },
+    {
+     "code": "EGY.009.006",
+     "type": "QISM",
+     "name": "بيلا",
+     "nameEn": "Kesm Bella"
+    },
+    {
+     "code": "EGY.009.002",
+     "type": "QISM",
+     "name": "ثان كفر الشيخ",
+     "nameEn": "Kesm Second Kafr El Sheikh"
+    },
+    {
+     "code": "EGY.009.012",
+     "type": "QISM",
+     "name": "دسوق",
+     "nameEn": "Kesm Desouk"
+    }
+   ]
+  },
+  {
+   "code": "EGY.010",
+   "name": "الغربية",
+   "nameEn": "Gharbia",
+   "units": [
+    {
+     "code": "EGY.010.004",
+     "type": "MARKAZ",
+     "name": "السنطة",
+     "nameEn": "Al Santa"
+    },
+    {
+     "code": "EGY.010.010",
+     "type": "MARKAZ",
+     "name": "المحلة الكبرى",
+     "nameEn": "Al Mahla Al Kobra"
+    },
+    {
+     "code": "EGY.010.012",
+     "type": "MARKAZ",
+     "name": "بسيون",
+     "nameEn": "Basion"
+    },
+    {
+     "code": "EGY.010.005",
+     "type": "MARKAZ",
+     "name": "زفتى",
+     "nameEn": "Zefta"
+    },
+    {
+     "code": "EGY.010.006",
+     "type": "MARKAZ",
+     "name": "سمنود",
+     "nameEn": "Samnoud"
+    },
+    {
+     "code": "EGY.010.003",
+     "type": "MARKAZ",
+     "name": "طنطا",
+     "nameEn": "Tanta"
+    },
+    {
+     "code": "EGY.010.011",
+     "type": "MARKAZ",
+     "name": "قطور",
+     "nameEn": "Ktour"
+    },
+    {
+     "code": "EGY.010.013",
+     "type": "MARKAZ",
+     "name": "كفر الزيات",
+     "nameEn": "Kafr Al Zayat"
+    },
+    {
+     "code": "EGY.010.007",
+     "type": "QISM",
+     "name": "أول المحلة الكبرى",
+     "nameEn": "Kesm First Al Mahla Al Kobra"
+    },
+    {
+     "code": "EGY.010.001",
+     "type": "QISM",
+     "name": "أول طنطا",
+     "nameEn": "Kesm First Tanta"
+    },
+    {
+     "code": "EGY.010.009",
+     "type": "QISM",
+     "name": "ثالث المحلة الكبرى",
+     "nameEn": "Kesm Third Al Mahla Al Kobra"
+    },
+    {
+     "code": "EGY.010.008",
+     "type": "QISM",
+     "name": "ثان المحلة الكبرى",
+     "nameEn": "Kesm Second Al Mahla Al Kobra"
+    },
+    {
+     "code": "EGY.010.002",
+     "type": "QISM",
+     "name": "ثان طنطا",
+     "nameEn": "Kesm Second Tanta"
+    },
+    {
+     "code": "EGY.010.014",
+     "type": "QISM",
+     "name": "زفتى",
+     "nameEn": "Kesm Zefta"
+    }
+   ]
+  },
+  {
+   "code": "EGY.011",
+   "name": "المنوفية",
+   "nameEn": "Monufia",
+   "units": [
+    {
+     "code": "EGY.011.008",
+     "type": "MARKAZ",
+     "name": "أشمون",
+     "nameEn": "Ashmoun"
+    },
+    {
+     "code": "EGY.011.007",
+     "type": "MARKAZ",
+     "name": "الباجور",
+     "nameEn": "Al Bagour"
+    },
+    {
+     "code": "EGY.011.012",
+     "type": "MARKAZ",
+     "name": "السادات",
+     "nameEn": "Al Sadaat",
+     "review": true
+    },
+    {
+     "code": "EGY.011.003",
+     "type": "MARKAZ",
+     "name": "الشهداء",
+     "nameEn": "Al Shohdaa"
+    },
+    {
+     "code": "EGY.011.005",
+     "type": "MARKAZ",
+     "name": "بركة السبع",
+     "nameEn": "Berket Al Sabea"
+    },
+    {
+     "code": "EGY.011.004",
+     "type": "MARKAZ",
+     "name": "تلا",
+     "nameEn": "Talla"
+    },
+    {
+     "code": "EGY.011.002",
+     "type": "MARKAZ",
+     "name": "شبين الكوم",
+     "nameEn": "Shbeen Al Koum"
+    },
+    {
+     "code": "EGY.011.006",
+     "type": "MARKAZ",
+     "name": "قويسنا",
+     "nameEn": "Quesina"
+    },
+    {
+     "code": "EGY.011.011",
+     "type": "MARKAZ",
+     "name": "منوف",
+     "nameEn": "Menouf"
+    },
+    {
+     "code": "EGY.011.009",
+     "type": "QISM",
+     "name": "سرس الليان",
+     "nameEn": "Sares Allian"
+    },
+    {
+     "code": "EGY.011.001",
+     "type": "QISM",
+     "name": "شبين الكوم",
+     "nameEn": "Kesm Shbeen Al Koum"
+    },
+    {
+     "code": "EGY.011.010",
+     "type": "QISM",
+     "name": "منوف",
+     "nameEn": "Kesm Menouf"
+    }
+   ]
+  },
+  {
+   "code": "EGY.012",
+   "name": "البحيرة",
+   "nameEn": "Beheira",
+   "units": [
+    {
+     "code": "EGY.012.004",
+     "type": "MARKAZ",
+     "name": "أبو المطامير",
+     "nameEn": "Abu Al Matameer"
+    },
+    {
+     "code": "EGY.012.009",
+     "type": "MARKAZ",
+     "name": "أبو حمص",
+     "nameEn": "Abu Homus"
+    },
+    {
+     "code": "EGY.012.007",
+     "type": "MARKAZ",
+     "name": "إدكو",
+     "nameEn": "Idko"
+    },
+    {
+     "code": "EGY.012.016",
+     "type": "MARKAZ",
+     "name": "الدلنجات",
+     "nameEn": "Dilinjat"
+    },
+    {
+     "code": "EGY.012.011",
+     "type": "MARKAZ",
+     "name": "الرحمانية",
+     "nameEn": "Al Rahmania"
+    },
+    {
+     "code": "EGY.012.010",
+     "type": "MARKAZ",
+     "name": "المحمودية",
+     "nameEn": "Al Mahmoudia"
+    },
+    {
+     "code": "EGY.012.013",
+     "type": "MARKAZ",
+     "name": "إيتاي البارود",
+     "nameEn": "Itay Al Barud"
+    },
+    {
+     "code": "EGY.012.015",
+     "type": "MARKAZ",
+     "name": "بدر",
+     "nameEn": "Badr"
+    },
+    {
+     "code": "EGY.012.003",
+     "type": "MARKAZ",
+     "name": "حوش عيسى",
+     "nameEn": "Housh Issa"
+    },
+    {
+     "code": "EGY.012.002",
+     "type": "MARKAZ",
+     "name": "دمنهور",
+     "nameEn": "Damanhour"
+    },
+    {
+     "code": "EGY.012.008",
+     "type": "MARKAZ",
+     "name": "رشيد",
+     "nameEn": "Rashed"
+    },
+    {
+     "code": "EGY.012.012",
+     "type": "MARKAZ",
+     "name": "شبراخيت",
+     "nameEn": "Shubrakhit"
+    },
+    {
+     "code": "EGY.012.006",
+     "type": "MARKAZ",
+     "name": "كفر الدوار",
+     "nameEn": "Kafr El Dawar"
+    },
+    {
+     "code": "EGY.012.014",
+     "type": "MARKAZ",
+     "name": "كوم حمادة",
+     "nameEn": "Kom Hamada"
+    },
+    {
+     "code": "EGY.012.017",
+     "type": "MARKAZ",
+     "name": "وادي النطرون",
+     "nameEn": "Wadi Al Natroun"
+    },
+    {
+     "code": "EGY.012.001",
+     "type": "QISM",
+     "name": "دمنهور",
+     "nameEn": "Kesm Damanhour"
+    },
+    {
+     "code": "EGY.012.018",
+     "type": "QISM",
+     "name": "غرب النوبارية",
+     "nameEn": "Kesm Gharb Al Nobareyah"
+    },
+    {
+     "code": "EGY.012.005",
+     "type": "QISM",
+     "name": "كفر الدوار",
+     "nameEn": "Kesm Kafr El Dawar"
+    }
+   ]
+  },
+  {
+   "code": "EGY.013",
+   "name": "الإسماعيلية",
+   "nameEn": "Ismailia",
+   "units": [
+    {
+     "code": "EGY.013.008",
+     "type": "MARKAZ",
+     "name": "أبو صوير",
+     "nameEn": "Abu Sweir"
+    },
+    {
+     "code": "EGY.013.004",
+     "type": "MARKAZ",
+     "name": "الإسماعيلية",
+     "nameEn": "Ismailia"
+    },
+    {
+     "code": "EGY.013.009",
+     "type": "MARKAZ",
+     "name": "التل الكبير",
+     "nameEn": "Al Tal Al Kbeer"
+    },
+    {
+     "code": "EGY.013.010",
+     "type": "MARKAZ",
+     "name": "القصاصين الجديدة",
+     "nameEn": "New El Kasasin"
+    },
+    {
+     "code": "EGY.013.005",
+     "type": "MARKAZ",
+     "name": "القنطرة غرب",
+     "nameEn": "El Qantara Gharb"
+    },
+    {
+     "code": "EGY.013.007",
+     "type": "MARKAZ",
+     "name": "فايد",
+     "nameEn": "Fayed"
+    },
+    {
+     "code": "EGY.013.006",
+     "type": "QISM",
+     "name": "القنطرة شرق",
+     "nameEn": "El Qantara Sharq"
+    },
+    {
+     "code": "EGY.013.001",
+     "type": "QISM",
+     "name": "أول الإسماعيلية",
+     "nameEn": "First Ismailia"
+    },
+    {
+     "code": "EGY.013.003",
+     "type": "QISM",
+     "name": "ثالث الإسماعيلية",
+     "nameEn": "Third Ismailia"
+    },
+    {
+     "code": "EGY.013.002",
+     "type": "QISM",
+     "name": "ثان الإسماعيلية",
+     "nameEn": "Second Ismailia"
+    }
+   ]
+  },
+  {
+   "code": "EGY.014",
+   "name": "الجيزة",
+   "nameEn": "Giza",
+   "units": [
+    {
+     "code": "EGY.014.010",
+     "type": "MARKAZ",
+     "name": "أبو النمرس",
+     "nameEn": "Abu Al Numros"
+    },
+    {
+     "code": "EGY.014.015",
+     "type": "MARKAZ",
+     "name": "أطفيح",
+     "nameEn": "Atfeh"
+    },
+    {
+     "code": "EGY.014.012",
+     "type": "MARKAZ",
+     "name": "البدرشين",
+     "nameEn": "Al Badrasheen"
+    },
+    {
+     "code": "EGY.014.014",
+     "type": "MARKAZ",
+     "name": "الصف",
+     "nameEn": "Al Saf"
+    },
+    {
+     "code": "EGY.014.013",
+     "type": "MARKAZ",
+     "name": "العياط",
+     "nameEn": "Al Ayat"
+    },
+    {
+     "code": "EGY.014.017",
+     "type": "MARKAZ",
+     "name": "أوسيم",
+     "nameEn": "Oseem"
+    },
+    {
+     "code": "EGY.014.016",
+     "type": "MARKAZ",
+     "name": "كرداسة",
+     "nameEn": "Kerdasa"
+    },
+    {
+     "code": "EGY.014.019",
+     "type": "MARKAZ",
+     "name": "منشأة القناطر",
+     "nameEn": "Manshiyyat Al Qanatir"
+    },
+    {
+     "code": "EGY.014.005",
+     "type": "QISM",
+     "name": "الجيزة",
+     "nameEn": "Giza",
+     "review": true
+    },
+    {
+     "code": "EGY.014.011",
+     "type": "QISM",
+     "name": "الحوامدية",
+     "nameEn": "Hawamdeyya"
+    },
+    {
+     "code": "EGY.014.004",
+     "type": "QISM",
+     "name": "الدقي",
+     "nameEn": "Dokki"
+    },
+    {
+     "code": "EGY.014.008",
+     "type": "QISM",
+     "name": "الطالبية",
+     "nameEn": "Talbia"
+    },
+    {
+     "code": "EGY.014.003",
+     "type": "QISM",
+     "name": "العجوزة",
+     "nameEn": "Al Agouzah"
+    },
+    {
+     "code": "EGY.014.007",
+     "type": "QISM",
+     "name": "العمرانية",
+     "nameEn": "El Omraniya"
+    },
+    {
+     "code": "EGY.014.009",
+     "type": "QISM",
+     "name": "الهرم",
+     "nameEn": "Al Ahram"
+    },
+    {
+     "code": "EGY.014.023",
+     "type": "QISM",
+     "name": "الواحات البحرية",
+     "nameEn": "Al Wahaat"
+    },
+    {
+     "code": "EGY.014.018",
+     "type": "QISM",
+     "name": "الوراق",
+     "nameEn": "Al Waraq"
+    },
+    {
+     "code": "EGY.014.002",
+     "type": "QISM",
+     "name": "إمبابة",
+     "nameEn": "Imbaba",
+     "review": true
+    },
+    {
+     "code": "EGY.014.021",
+     "type": "QISM",
+     "name": "أول 6 أكتوبر",
+     "nameEn": "First 6Th October"
+    },
+    {
+     "code": "EGY.014.006",
+     "type": "QISM",
+     "name": "بولاق الدكرور",
+     "nameEn": "Bollaq Al Dakrour"
+    },
+    {
+     "code": "EGY.014.024",
+     "type": "QISM",
+     "name": "ثالث 6 أكتوبر",
+     "nameEn": "Third 6Th October"
+    },
+    {
+     "code": "EGY.014.022",
+     "type": "QISM",
+     "name": "ثان 6 أكتوبر",
+     "nameEn": "Second 6Th October"
+    },
+    {
+     "code": "EGY.014.020",
+     "type": "CITY",
+     "name": "الشيخ زايد",
+     "nameEn": "El Sheikh Zayed",
+     "review": true
+    }
+   ]
+  },
+  {
+   "code": "EGY.015",
+   "name": "بني سويف",
+   "nameEn": "Beni Suef",
+   "units": [
+    {
+     "code": "EGY.015.007",
+     "type": "MARKAZ",
+     "name": "الفشن",
+     "nameEn": "Al Fashen"
+    },
+    {
+     "code": "EGY.015.008",
+     "type": "MARKAZ",
+     "name": "الواسطى",
+     "nameEn": "Al Wasta"
+    },
+    {
+     "code": "EGY.015.004",
+     "type": "MARKAZ",
+     "name": "إهناسيا",
+     "nameEn": "Ahnasia"
+    },
+    {
+     "code": "EGY.015.005",
+     "type": "MARKAZ",
+     "name": "ببا",
+     "nameEn": "Beba"
+    },
+    {
+     "code": "EGY.015.002",
+     "type": "MARKAZ",
+     "name": "بني سويف",
+     "nameEn": "Beni Suef"
+    },
+    {
+     "code": "EGY.015.006",
+     "type": "MARKAZ",
+     "name": "سمسطا",
+     "nameEn": "Samsta"
+    },
+    {
+     "code": "EGY.015.009",
+     "type": "MARKAZ",
+     "name": "ناصر",
+     "nameEn": "Naser"
+    },
+    {
+     "code": "EGY.015.001",
+     "type": "QISM",
+     "name": "بني سويف",
+     "nameEn": "Kesm Beni Suef"
+    },
+    {
+     "code": "EGY.015.003",
+     "type": "CITY",
+     "name": "بني سويف الجديدة",
+     "nameEn": "New Beni Suef City"
+    }
+   ]
+  },
+  {
+   "code": "EGY.016",
+   "name": "الفيوم",
+   "nameEn": "Fayoum",
+   "units": [
+    {
+     "code": "EGY.016.005",
+     "type": "MARKAZ",
+     "name": "إبشواي",
+     "nameEn": "Ibshaway"
+    },
+    {
+     "code": "EGY.016.006",
+     "type": "MARKAZ",
+     "name": "إطسا",
+     "nameEn": "Atsa"
+    },
+    {
+     "code": "EGY.016.009",
+     "type": "MARKAZ",
+     "name": "الشواشنة",
+     "nameEn": "Al Shawashnah",
+     "review": true
+    },
+    {
+     "code": "EGY.016.002",
+     "type": "MARKAZ",
+     "name": "الفيوم",
+     "nameEn": "Fayoum"
+    },
+    {
+     "code": "EGY.016.004",
+     "type": "MARKAZ",
+     "name": "سنورس",
+     "nameEn": "Sanours"
+    },
+    {
+     "code": "EGY.016.003",
+     "type": "MARKAZ",
+     "name": "طامية",
+     "nameEn": "Tamiyyah"
+    },
+    {
+     "code": "EGY.016.007",
+     "type": "MARKAZ",
+     "name": "يوسف الصديق",
+     "nameEn": "Yousef Al Sedik"
+    },
+    {
+     "code": "EGY.016.001",
+     "type": "QISM",
+     "name": "أول الفيوم",
+     "nameEn": "Kesm First Fayoum"
+    },
+    {
+     "code": "EGY.016.010",
+     "type": "QISM",
+     "name": "ثان الفيوم",
+     "nameEn": "Kesm Second Fayoum"
+    },
+    {
+     "code": "EGY.016.008",
+     "type": "CITY",
+     "name": "الفيوم الجديدة",
+     "nameEn": "New Fayoum City"
+    }
+   ]
+  },
+  {
+   "code": "EGY.017",
+   "name": "المنيا",
+   "nameEn": "Minya",
+   "units": [
+    {
+     "code": "EGY.017.006",
+     "type": "MARKAZ",
+     "name": "أبو قرقاص",
+     "nameEn": "Abu Korkas"
+    },
+    {
+     "code": "EGY.017.015",
+     "type": "MARKAZ",
+     "name": "العدوة",
+     "nameEn": "Al Edwah"
+    },
+    {
+     "code": "EGY.017.005",
+     "type": "MARKAZ",
+     "name": "المنيا",
+     "nameEn": "Menia"
+    },
+    {
+     "code": "EGY.017.013",
+     "type": "MARKAZ",
+     "name": "بني مزار",
+     "nameEn": "Bani Mazar"
+    },
+    {
+     "code": "EGY.017.009",
+     "type": "MARKAZ",
+     "name": "دير مواس",
+     "nameEn": "Daer Mwas"
+    },
+    {
+     "code": "EGY.017.010",
+     "type": "MARKAZ",
+     "name": "شرق سمالوط",
+     "nameEn": "East Samalut",
+     "review": true
+    },
+    {
+     "code": "EGY.017.011",
+     "type": "MARKAZ",
+     "name": "غرب سمالوط",
+     "nameEn": "West Samalut",
+     "review": true
+    },
+    {
+     "code": "EGY.017.012",
+     "type": "MARKAZ",
+     "name": "مطاي",
+     "nameEn": "Mattay"
+    },
+    {
+     "code": "EGY.017.014",
+     "type": "MARKAZ",
+     "name": "مغاغة",
+     "nameEn": "Maghaghah"
+    },
+    {
+     "code": "EGY.017.008",
+     "type": "MARKAZ",
+     "name": "ملوي",
+     "nameEn": "Malwai"
+    },
+    {
+     "code": "EGY.017.001",
+     "type": "QISM",
+     "name": "أول المنيا",
+     "nameEn": "Kesm First Menia"
+    },
+    {
+     "code": "EGY.017.003",
+     "type": "QISM",
+     "name": "ثالث المنيا",
+     "nameEn": "Kesm Third Menia"
+    },
+    {
+     "code": "EGY.017.002",
+     "type": "QISM",
+     "name": "ثان المنيا",
+     "nameEn": "Kesm Second Menia"
+    },
+    {
+     "code": "EGY.017.007",
+     "type": "QISM",
+     "name": "ملوي",
+     "nameEn": "Kesm Malwai"
+    },
+    {
+     "code": "EGY.017.004",
+     "type": "CITY",
+     "name": "المنيا الجديدة",
+     "nameEn": "New Menia City"
+    }
+   ]
+  },
+  {
+   "code": "EGY.018",
+   "name": "أسيوط",
+   "nameEn": "Assiut",
+   "units": [
+    {
+     "code": "EGY.018.011",
+     "type": "MARKAZ",
+     "name": "أبنوب",
+     "nameEn": "Abnoub"
+    },
+    {
+     "code": "EGY.018.005",
+     "type": "MARKAZ",
+     "name": "أبو تيج",
+     "nameEn": "Abu Teag"
+    },
+    {
+     "code": "EGY.018.003",
+     "type": "MARKAZ",
+     "name": "أسيوط",
+     "nameEn": "Assiut"
+    },
+    {
+     "code": "EGY.018.014",
+     "type": "MARKAZ",
+     "name": "البداري",
+     "nameEn": "Al Badary"
+    },
+    {
+     "code": "EGY.018.006",
+     "type": "MARKAZ",
+     "name": "الغنايم",
+     "nameEn": "Al Ghaneam"
+    },
+    {
+     "code": "EGY.018.012",
+     "type": "MARKAZ",
+     "name": "الفتح",
+     "nameEn": "Al Fatah"
+    },
+    {
+     "code": "EGY.018.009",
+     "type": "MARKAZ",
+     "name": "القوصية",
+     "nameEn": "Al Qusiyyah"
+    },
+    {
+     "code": "EGY.018.010",
+     "type": "MARKAZ",
+     "name": "ديروط",
+     "nameEn": "Dairout"
+    },
+    {
+     "code": "EGY.018.013",
+     "type": "MARKAZ",
+     "name": "ساحل سليم",
+     "nameEn": "Sahel Selim"
+    },
+    {
+     "code": "EGY.018.007",
+     "type": "MARKAZ",
+     "name": "صدفا",
+     "nameEn": "Sadfa"
+    },
+    {
+     "code": "EGY.018.008",
+     "type": "MARKAZ",
+     "name": "منفلوط",
+     "nameEn": "Manflout"
+    },
+    {
+     "code": "EGY.018.004",
+     "type": "QISM",
+     "name": "أبو تيج",
+     "nameEn": "Kesm Abu Teag"
+    },
+    {
+     "code": "EGY.018.001",
+     "type": "QISM",
+     "name": "أول أسيوط",
+     "nameEn": "Kesm First Assiut"
+    },
+    {
+     "code": "EGY.018.002",
+     "type": "QISM",
+     "name": "ثان أسيوط",
+     "nameEn": "Kesm Second Assiut"
+    },
+    {
+     "code": "EGY.018.015",
+     "type": "CITY",
+     "name": "أسيوط الجديدة",
+     "nameEn": "New Assiut City"
+    }
+   ]
+  },
+  {
+   "code": "EGY.019",
+   "name": "سوهاج",
+   "nameEn": "Sohag",
+   "units": [
+    {
+     "code": "EGY.019.015",
+     "type": "MARKAZ",
+     "name": "أخميم",
+     "nameEn": "Akhmeem"
+    },
+    {
+     "code": "EGY.019.013",
+     "type": "MARKAZ",
+     "name": "البلينا",
+     "nameEn": "Al Blina"
+    },
+    {
+     "code": "EGY.019.010",
+     "type": "MARKAZ",
+     "name": "العسيرات",
+     "nameEn": "Al Osyrat"
+    },
+    {
+     "code": "EGY.019.004",
+     "type": "MARKAZ",
+     "name": "المراغة",
+     "nameEn": "Al Maraghah"
+    },
+    {
+     "code": "EGY.019.009",
+     "type": "MARKAZ",
+     "name": "المنشاة",
+     "nameEn": "Al Minshah"
+    },
+    {
+     "code": "EGY.019.012",
+     "type": "MARKAZ",
+     "name": "جرجا",
+     "nameEn": "Gerga"
+    },
+    {
+     "code": "EGY.019.005",
+     "type": "MARKAZ",
+     "name": "جهينة",
+     "nameEn": "Juhaynah"
+    },
+    {
+     "code": "EGY.019.014",
+     "type": "MARKAZ",
+     "name": "دار السلام",
+     "nameEn": "Dar Alsalam"
+    },
+    {
+     "code": "EGY.019.016",
+     "type": "MARKAZ",
+     "name": "ساقلتة",
+     "nameEn": "Saqultah"
+    },
+    {
+     "code": "EGY.019.003",
+     "type": "MARKAZ",
+     "name": "سوهاج",
+     "nameEn": "Sohag"
+    },
+    {
+     "code": "EGY.019.008",
+     "type": "MARKAZ",
+     "name": "طما",
+     "nameEn": "Tama"
+    },
+    {
+     "code": "EGY.019.007",
+     "type": "MARKAZ",
+     "name": "طهطا",
+     "nameEn": "Tahtat"
+    },
+    {
+     "code": "EGY.019.017",
+     "type": "QISM",
+     "name": "الكوثر",
+     "nameEn": "Al Kweser"
+    },
+    {
+     "code": "EGY.019.001",
+     "type": "QISM",
+     "name": "أول سوهاج",
+     "nameEn": "Fisrt Sohag"
+    },
+    {
+     "code": "EGY.019.002",
+     "type": "QISM",
+     "name": "ثان سوهاج",
+     "nameEn": "Second Sohag"
+    },
+    {
+     "code": "EGY.019.011",
+     "type": "QISM",
+     "name": "جرجا",
+     "nameEn": "Gerga City",
+     "review": true
+    },
+    {
+     "code": "EGY.019.006",
+     "type": "QISM",
+     "name": "طهطا",
+     "nameEn": "Kesm Tahta"
+    },
+    {
+     "code": "EGY.019.018",
+     "type": "CITY",
+     "name": "سوهاج الجديدة",
+     "nameEn": "New Sohag City"
+    }
+   ]
+  },
+  {
+   "code": "EGY.020",
+   "name": "قنا",
+   "nameEn": "Qena",
+   "units": [
+    {
+     "code": "EGY.020.007",
+     "type": "MARKAZ",
+     "name": "أبو تشت",
+     "nameEn": "Abu Tesht"
+    },
+    {
+     "code": "EGY.020.004",
+     "type": "MARKAZ",
+     "name": "الوقف",
+     "nameEn": "Alwakef"
+    },
+    {
+     "code": "EGY.020.003",
+     "type": "MARKAZ",
+     "name": "دشنا",
+     "nameEn": "Deshna"
+    },
+    {
+     "code": "EGY.020.006",
+     "type": "MARKAZ",
+     "name": "فرشوط",
+     "nameEn": "Farashout"
+    },
+    {
+     "code": "EGY.020.008",
+     "type": "MARKAZ",
+     "name": "قفط",
+     "nameEn": "Qeft"
+    },
+    {
+     "code": "EGY.020.002",
+     "type": "MARKAZ",
+     "name": "قنا",
+     "nameEn": "Qena"
+    },
+    {
+     "code": "EGY.020.009",
+     "type": "MARKAZ",
+     "name": "قوص",
+     "nameEn": "Quos"
+    },
+    {
+     "code": "EGY.020.005",
+     "type": "MARKAZ",
+     "name": "نجع حمادي",
+     "nameEn": "Nagea Hmady"
+    },
+    {
+     "code": "EGY.020.010",
+     "type": "MARKAZ",
+     "name": "نقادة",
+     "nameEn": "Naqadah"
+    },
+    {
+     "code": "EGY.020.001",
+     "type": "QISM",
+     "name": "قنا",
+     "nameEn": "Kesm Qena"
+    },
+    {
+     "code": "EGY.020.011",
+     "type": "CITY",
+     "name": "قنا الجديدة",
+     "nameEn": "New Qena City"
+    }
+   ]
+  },
+  {
+   "code": "EGY.021",
+   "name": "أسوان",
+   "nameEn": "Aswan",
+   "units": [
+    {
+     "code": "EGY.021.009",
+     "type": "MARKAZ",
+     "name": "أبو سمبل",
+     "nameEn": "Abu Simbel",
+     "review": true
+    },
+    {
+     "code": "EGY.021.005",
+     "type": "MARKAZ",
+     "name": "إدفو",
+     "nameEn": "Idfo"
+    },
+    {
+     "code": "EGY.021.003",
+     "type": "MARKAZ",
+     "name": "أسوان",
+     "nameEn": "Aswan"
+    },
+    {
+     "code": "EGY.021.008",
+     "type": "MARKAZ",
+     "name": "دراو",
+     "nameEn": "Draw"
+    },
+    {
+     "code": "EGY.021.006",
+     "type": "MARKAZ",
+     "name": "كوم أمبو",
+     "nameEn": "Kom Aumbo"
+    },
+    {
+     "code": "EGY.021.007",
+     "type": "MARKAZ",
+     "name": "نصر النوبة",
+     "nameEn": "Nasr Al Nobah"
+    },
+    {
+     "code": "EGY.021.001",
+     "type": "QISM",
+     "name": "أول أسوان",
+     "nameEn": "Kesm First Aswan"
+    },
+    {
+     "code": "EGY.021.002",
+     "type": "QISM",
+     "name": "ثان أسوان",
+     "nameEn": "Kesm Second Aswan"
+    },
+    {
+     "code": "EGY.021.004",
+     "type": "CITY",
+     "name": "أسوان الجديدة",
+     "nameEn": "New Aswan City"
+    },
+    {
+     "code": "EGY.021.010",
+     "type": "CITY",
+     "name": "توشكى الجديدة",
+     "nameEn": "New Toshka City"
+    }
+   ]
+  },
+  {
+   "code": "EGY.022",
+   "name": "الأقصر",
+   "nameEn": "Luxor",
+   "units": [
+    {
+     "code": "EGY.022.005",
+     "type": "MARKAZ",
+     "name": "أرمنت",
+     "nameEn": "Armant"
+    },
+    {
+     "code": "EGY.022.006",
+     "type": "MARKAZ",
+     "name": "إسنا",
+     "nameEn": "Isna"
+    },
+    {
+     "code": "EGY.022.002",
+     "type": "MARKAZ",
+     "name": "الأقصر",
+     "nameEn": "Luxor"
+    },
+    {
+     "code": "EGY.022.004",
+     "type": "MARKAZ",
+     "name": "القرنة",
+     "nameEn": "Al Qarnah"
+    },
+    {
+     "code": "EGY.022.003",
+     "type": "MARKAZ",
+     "name": "طيبة",
+     "nameEn": "Tiba"
+    },
+    {
+     "code": "EGY.022.001",
+     "type": "QISM",
+     "name": "الأقصر",
+     "nameEn": "Kesm Luxor"
+    }
+   ]
+  },
+  {
+   "code": "EGY.023",
+   "name": "البحر الأحمر",
+   "nameEn": "Red Sea",
+   "units": [
+    {
+     "code": "EGY.023.007",
+     "type": "QISM",
+     "name": "الشلاتين",
+     "nameEn": "Shalateen"
+    },
+    {
+     "code": "EGY.023.005",
+     "type": "QISM",
+     "name": "القصير",
+     "nameEn": "Quseer"
+    },
+    {
+     "code": "EGY.023.001",
+     "type": "QISM",
+     "name": "أول الغردقة",
+     "nameEn": "First Hurghada"
+    },
+    {
+     "code": "EGY.023.002",
+     "type": "QISM",
+     "name": "ثان الغردقة",
+     "nameEn": "Second Hurghada"
+    },
+    {
+     "code": "EGY.023.008",
+     "type": "QISM",
+     "name": "حلايب",
+     "nameEn": "Halayeb"
+    },
+    {
+     "code": "EGY.023.003",
+     "type": "QISM",
+     "name": "رأس غارب",
+     "nameEn": "Ras Ghareb"
+    },
+    {
+     "code": "EGY.023.004",
+     "type": "QISM",
+     "name": "سفاجا",
+     "nameEn": "Safaga"
+    },
+    {
+     "code": "EGY.023.006",
+     "type": "QISM",
+     "name": "مرسى علم",
+     "nameEn": "Marsa Alam"
+    }
+   ]
+  },
+  {
+   "code": "EGY.024",
+   "name": "الوادي الجديد",
+   "nameEn": "New Valley",
+   "units": [
+    {
+     "code": "EGY.024.005",
+     "type": "MARKAZ",
+     "name": "الداخلة",
+     "nameEn": "Dakhla"
+    },
+    {
+     "code": "EGY.024.004",
+     "type": "MARKAZ",
+     "name": "الفرافرة",
+     "nameEn": "Farafra"
+    },
+    {
+     "code": "EGY.024.002",
+     "type": "MARKAZ",
+     "name": "باريس",
+     "nameEn": "Baris"
+    },
+    {
+     "code": "EGY.024.003",
+     "type": "MARKAZ",
+     "name": "بلاط",
+     "nameEn": "Balat"
+    },
+    {
+     "code": "EGY.024.001",
+     "type": "QISM",
+     "name": "الخارجة",
+     "nameEn": "Kharga"
+    }
+   ]
+  },
+  {
+   "code": "EGY.025",
+   "name": "مطروح",
+   "nameEn": "Matrouh",
+   "units": [
+    {
+     "code": "EGY.025.008",
+     "type": "QISM",
+     "name": "الحمام",
+     "nameEn": "El Hamam"
+    },
+    {
+     "code": "EGY.025.010",
+     "type": "QISM",
+     "name": "الساحل الشمالي",
+     "nameEn": "North Coast"
+    },
+    {
+     "code": "EGY.025.004",
+     "type": "QISM",
+     "name": "السلوم",
+     "nameEn": "El Salloum"
+    },
+    {
+     "code": "EGY.025.005",
+     "type": "QISM",
+     "name": "الضبعة",
+     "nameEn": "El Dabaa"
+    },
+    {
+     "code": "EGY.025.006",
+     "type": "QISM",
+     "name": "العلمين",
+     "nameEn": "El Alamein"
+    },
+    {
+     "code": "EGY.025.002",
+     "type": "QISM",
+     "name": "النجيلة",
+     "nameEn": "El Negeila"
+    },
+    {
+     "code": "EGY.025.003",
+     "type": "QISM",
+     "name": "سيدي براني",
+     "nameEn": "Sidi Barrani"
+    },
+    {
+     "code": "EGY.025.009",
+     "type": "QISM",
+     "name": "سيوة",
+     "nameEn": "Siwa"
+    },
+    {
+     "code": "EGY.025.007",
+     "type": "QISM",
+     "name": "مارينا العلمين",
+     "nameEn": "Marina El Alamein"
+    },
+    {
+     "code": "EGY.025.001",
+     "type": "QISM",
+     "name": "مرسى مطروح",
+     "nameEn": "Marsa Matrouh"
+    }
+   ]
+  },
+  {
+   "code": "EGY.026",
+   "name": "شمال سيناء",
+   "nameEn": "North Sinia",
+   "units": [
+    {
+     "code": "EGY.026.007",
+     "type": "MARKAZ",
+     "name": "الحسنة",
+     "nameEn": "Hasna"
+    },
+    {
+     "code": "EGY.026.010",
+     "type": "QISM",
+     "name": "الشيخ زويد",
+     "nameEn": "Sheikh Zuweid"
+    },
+    {
+     "code": "EGY.026.009",
+     "type": "QISM",
+     "name": "القسيمة",
+     "nameEn": "Al Qusaymah"
+    },
+    {
+     "code": "EGY.026.001",
+     "type": "QISM",
+     "name": "أول العريش",
+     "nameEn": "First Arish"
+    },
+    {
+     "code": "EGY.026.005",
+     "type": "QISM",
+     "name": "بئر العبد",
+     "nameEn": "Bir Al Abd"
+    },
+    {
+     "code": "EGY.026.003",
+     "type": "QISM",
+     "name": "ثالث العريش",
+     "nameEn": "Third Arish"
+    },
+    {
+     "code": "EGY.026.002",
+     "type": "QISM",
+     "name": "ثان العريش",
+     "nameEn": "Second Arish"
+    },
+    {
+     "code": "EGY.026.004",
+     "type": "QISM",
+     "name": "رابع العريش",
+     "nameEn": "Fourth Arish"
+    },
+    {
+     "code": "EGY.026.011",
+     "type": "QISM",
+     "name": "رفح",
+     "nameEn": "Rafah"
+    },
+    {
+     "code": "EGY.026.006",
+     "type": "QISM",
+     "name": "رمانة",
+     "nameEn": "Remanah"
+    },
+    {
+     "code": "EGY.026.008",
+     "type": "QISM",
+     "name": "نخل",
+     "nameEn": "Nekhel"
+    }
+   ]
+  },
+  {
+   "code": "EGY.027",
+   "name": "جنوب سيناء",
+   "nameEn": "South Sinia",
+   "units": [
+    {
+     "code": "EGY.027.002",
+     "type": "QISM",
+     "name": "أبو رديس",
+     "nameEn": "Abu Rudeis"
+    },
+    {
+     "code": "EGY.027.010",
+     "type": "QISM",
+     "name": "أبو زنيمة",
+     "nameEn": "Abu Zenima"
+    },
+    {
+     "code": "EGY.027.001",
+     "type": "QISM",
+     "name": "الطور",
+     "nameEn": "El Tor"
+    },
+    {
+     "code": "EGY.027.008",
+     "type": "QISM",
+     "name": "أول شرم الشيخ",
+     "nameEn": "First Sharm El Sheikh"
+    },
+    {
+     "code": "EGY.027.009",
+     "type": "QISM",
+     "name": "ثان شرم الشيخ",
+     "nameEn": "Second Sharm El Sheikh"
+    },
+    {
+     "code": "EGY.027.007",
+     "type": "QISM",
+     "name": "دهب",
+     "nameEn": "Dahab"
+    },
+    {
+     "code": "EGY.027.003",
+     "type": "QISM",
+     "name": "رأس سدر",
+     "nameEn": "Ras Sedr"
+    },
+    {
+     "code": "EGY.027.004",
+     "type": "QISM",
+     "name": "سانت كاترين",
+     "nameEn": "Saint Catherine"
+    },
+    {
+     "code": "EGY.027.006",
+     "type": "QISM",
+     "name": "طابا",
+     "nameEn": "Taba"
+    },
+    {
+     "code": "EGY.027.005",
+     "type": "QISM",
+     "name": "نويبع",
+     "nameEn": "Nuweibaa"
+    }
+   ]
+  }
+ ]
+}

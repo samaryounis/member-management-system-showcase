@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /*
+   * "White and red" theme from the party logo (SPEC §3). Every text/background pair used
+   * is WCAG AA (≥ 4.5:1) — ratios are listed in SPEC §3. Hex values in comments are the source of truth.
+   * .theme-light keeps a part of the page light in dark mode: the print sheets, which are paper on screen too.
+   */
+  :root,
+  .theme-light {
+    color-scheme: light;
+    --background: 36 23.8% 95.9%; /* #F7F5F2 warm light gray page */
+    --foreground: 0 0% 12.2%; /* #1F1F1F charcoal */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12.2%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12.2%;
+    --primary: 3.2 71.3% 41%; /* #B3261E red */
+    --primary-hover: 3 72.3% 32.5%; /* #8F1D17 */
+    --primary-soft: 0 68% 95.1%; /* #FBEAEA light red tint */
+    --primary-foreground: 0 0% 100%;
+    --primary-text: 3.2 71.3% 41%; /* #B3261E — red TEXT (text-primary); in light it is the red itself */
+    --secondary: 36 14.3% 93.1%; /* #F0EEEB light gray */
+    --secondary-foreground: 0 0% 12.2%;
+    --muted: 34.3 17.9% 92.4%; /* #EFECE8 */
+    --muted-foreground: 26.7 5% 35.1%; /* #5E5955 */
+    --accent: 36 14.3% 93.1%; /* #F0EEEB hover gray */
+    --accent-foreground: 0 0% 12.2%;
+    --destructive: 3.2 71.3% 41%; /* same red, but always OUTLINED (see button/badge variants) */
+    --destructive-foreground: 0 0% 100%;
+    --border: 33.3 15.3% 88.4%; /* #E6E2DD */
+    --input: 32.3 11.9% 78.6%; /* #CFC9C2 */
+    --ring: 3.2 71.3% 41%;
+    --radius: 0.625rem;
+
+    --sidebar: 0 0% 100%; /* white */
+    --sidebar-foreground: 0 0% 12.2%;
+    --sidebar-muted: 26.7 5% 35.1%;
+    --sidebar-border: 33.3 15.3% 88.4%;
+    --sidebar-hover: 36 14.3% 93.1%;
+    --sidebar-active: 0 68% 95.1%; /* #FBEAEA */
+    --sidebar-active-foreground: 3.2 71.3% 41%; /* #B3261E */
+
+    /* Secondary accents */
+    --brand-gold: 35.8 78.8% 57.5%; /* #E8A33D — fills only, with charcoal text */
+    --brand-gold-text: 37.4 87.7% 25.5%; /* #7A4F08 — gold-coloured TEXT (AA) */
+    --brand-gold-soft: 37.8 87.1% 93.9%; /* #FDF3E2 */
+    --brand-green: 123 46.2% 33.5%; /* #2E7D32 */
+    --brand-green-soft: 126.7 33.3% 94.7%; /* #EDF6EE */
+    --brand-gray: 32.7 4.6% 52.7%; /* #8C8781 — charts/graphics */
+    --brand-gray-soft: 34.3 17.1% 92%; /* #EEEBE7 */
+    --brand-gray-text: 25.7 5% 27.6%; /* #4A4643 */
+
+    /* Charts (Phase 9): red, charcoal, gold, green, gray */
+    --chart-1: 3.2 71.3% 41%;
+    --chart-2: 0 0% 12.2%;
+    --chart-3: 35.8 78.8% 57.5%;
+    --chart-4: 123 46.2% 33.5%;
+    --chart-5: 32.7 4.6% 52.7%;
+    --chart-6: 4.9 67% 82.2%; /* #F0B8B3 light red */
+    /* light fills are below 3:1 on white, so they get a darker outline */
+    --chart-3-outline: 37.8 70.9% 40.4%; /* #B07A1E */
+    --chart-6-outline: 3.2 71.3% 41%; /* #B3261E */
+  }
+
+  .theme-light {
+    color: hsl(var(--foreground));
+  }
+
+  /*
+   * Dark mode (owner's request, 2026-12-13): warm dark grays, the SAME red for fills (buttons, active badges: white text
+   * 6.5:1), and a light red for red TEXT, which #B3261E cannot be on a dark background (2.8:1). Every pair is AA; the
+   * ratios are in SPEC §3. Screen only: print is always light. The class is set before the first paint by THEME_SCRIPT
+   * (src/lib/theme.ts) in the root layout.
+   */
+  @media screen {
+    .dark {
+      color-scheme: dark;
+      --background: 30 5.3% 7.5%; /* #141312 */
+      --foreground: 34.3 17.1% 92%; /* #EEEBE7 */
+      --card: 30 7.1% 11%; /* #1E1C1A */
+      --card-foreground: 34.3 17.1% 92%;
+      --popover: 36 7.2% 13.5%; /* #252320 */
+      --popover-foreground: 34.3 17.1% 92%;
+      --primary: 3.2 71.3% 41%; /* #B3261E — the party red, unchanged */
+      --primary-hover: 3.2 72.4% 35.5%; /* #9C2019 */
+      --primary-soft: 4.7 45.2% 16.5%; /* #3D1A17 dark red tint */
+      --primary-foreground: 0 0% 100%;
+      --primary-text: 4.8 81.2% 72.9%; /* #F28B82 — red TEXT on dark (≥ 5.9:1 on every dark background) */
+      --secondary: 30 7% 16.9%; /* #2E2B28 */
+      --secondary-foreground: 34.3 17.1% 92%;
+      --muted: 30 5% 15.7%; /* #2A2826 */
+      --muted-foreground: 30 8.1% 66.3%; /* #B0A9A2 */
+      --accent: 30 7% 16.9%; /* #2E2B28 */
+      --accent-foreground: 34.3 17.1% 92%;
+      --destructive: 4.8 81.2% 72.9%; /* #F28B82 — outlined, so it is text and border */
+      --destructive-foreground: 0 0% 12.2%;
+      --border: 25.7 6.3% 21.8%; /* #3B3734 */
+      --input: 27.7 5.8% 44.1%; /* #77706A — 3.5:1 on the card */
+      --ring: 4.8 81.2% 72.9%; /* #F28B82 — focus ring 7:1 */
+
+      --sidebar: 30 7.1% 11%; /* #1E1C1A */
+      --sidebar-foreground: 34.3 17.1% 92%;
+      --sidebar-muted: 30 8.1% 66.3%;
+      --sidebar-border: 25.7 6.3% 21.8%;
+      --sidebar-hover: 30 7% 16.9%;
+      --sidebar-active: 4.7 45.2% 16.5%; /* #3D1A17 */
+      --sidebar-active-foreground: 4.8 81.2% 72.9%; /* #F28B82 */
+
+      --brand-gold: 35.8 78.8% 57.5%; /* #E8A33D — fills, with charcoal text */
+      --brand-gold-text: 36.9 83.9% 68.4%; /* #F2BE6B */
+      --brand-gold-soft: 37.5 52.6% 14.9%; /* #3A2B12 */
+      --brand-green: 122.6 38.5% 64.3%; /* #81C784 */
+      --brand-green-soft: 134.3 28% 14.7%; /* #1B3020 */
+      --brand-gray: 32.7 4.6% 52.7%; /* #8C8781 */
+      --brand-gray-soft: 30 7% 16.9%; /* #2E2B28 */
+      --brand-gray-text: 32.3 12.9% 80.2%; /* #D3CDC6 */
+
+      /* Charts: every mark ≥ 3:1 on the card, so no outlines are needed */
+      --chart-1: 3.1 74.8% 59.6%; /* #E5534B — the red, lighter for marks on dark */
+      --chart-2: 33.3 15.3% 88.4%; /* #E6E2DD — charcoal becomes light */
+      --chart-3: 35.8 78.8% 57.5%; /* #E8A33D */
+      --chart-4: 122.8 38.5% 56.7%; /* #66BB6A */
+      --chart-5: 32.7 4.6% 52.7%; /* #8C8781 */
+      --chart-6: 4.9 67% 82.2%; /* #F0B8B3 */
+      --chart-3-outline: var(--chart-3);
+      --chart-6-outline: var(--chart-6);
+    }
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}
+
+/* Preview of the membership form on a phone. Screen only: the paper is not affected. */
+@media screen and (max-width: 767px) {
+  [data-sheet-scroll] {
+    overflow-x: auto;
+  }
+  [data-sheet-scroll] > * {
+    width: 210mm;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: #fff;
+  }
+}

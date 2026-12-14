@@ -1,0 +1,518 @@
+// Asyut Party Membership System - database schema.
+// Design source: docs/ARCHITECTURE.md section 2 and SPEC.md section 14.
+// Prisma 6 only (do not upgrade to Prisma 7).
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [pg_trgm]
+}
+
+enum Role {
+  SUPER_ADMIN
+  ORG_ADMIN
+  DATA_ENTRY
+  READ_ONLY
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+enum OccupationStatus {
+  EMPLOYED
+  STUDENT
+  GRADUATE
+  NOT_WORKING
+  RETIRED
+}
+
+// بدون، متوسط، فوق متوسط، عالي، دراسات عليا
+enum EducationLevel {
+  NONE
+  INTERMEDIATE
+  ABOVE_INTERMEDIATE
+  HIGHER
+  POSTGRADUATE
+}
+
+enum MembershipStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum ActivityType {
+  CONFERENCE
+  EVENT
+  MEETING
+  TRAINING
+  SEMINAR
+  CAMPAIGN
+  OTHER
+}
+
+enum ParticipationRole {
+  ATTENDEE
+  SPEAKER
+  ORGANIZER
+}
+
+enum ConsentMethod {
+  PAPER_FORM // استمارة ورقية موقعة
+  OTHER // أخرى
+}
+
+// Official membership form (استمارة عضوية) — SPEC §5.
+enum FormType {
+  FIRST_TIME // أول مرة
+  RENEWAL // تجديد
+}
+
+enum MaritalStatus {
+  SINGLE // أعزب
+  MARRIED // متزوج
+  DIVORCED // مطلق
+  WIDOWED // أرمل
+}
+
+enum MilitaryStatus {
+  IN_SERVICE // في الخدمة
+  COMPLETED // أنهى الخدمة
+  EXEMPT // معافى
+  POSTPONED // مؤجل
+}
+
+enum CorrectionStatus {
+  OPEN
+  DONE
+  REJECTED
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  username           String    @unique // stored lowercase
+  fullName           String
+  passwordHash       String
+  role               Role
+  isActive           Boolean   @default(true)
+  canExport          Boolean   @default(false)
+  allCenters         Boolean   @default(false)
+  mustChangePassword Boolean   @default(true)
+  failedLoginCount   Int       @default(0)
+  lockedUntil        DateTime?
+  lastLoginAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  centers              UserCenter[]
+  sessions             Session[]
+  membersCreated       Member[]                @relation("MemberCreatedBy")
+  membersUpdated       Member[]                @relation("MemberUpdatedBy")
+  activitiesCreated    Activity[]
+  attendanceAdded      MemberActivity[]
+  auditLogs            AuditLog[]
+  consentsRecorded     Member[]                @relation("MemberConsentRecordedBy")
+  membersMoved         MemberCenterHistory[]
+  memberChanges        MemberChangeLog[]
+  correctionsRequested DataCorrectionRequest[] @relation("CorrectionRequestedBy")
+  correctionsHandled   DataCorrectionRequest[] @relation("CorrectionHandledBy")
+}
+
+model UserCenter {
+  userId    String
+  centerId  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  center    Center   @relation(fields: [centerId], references: [id], onDelete: Restrict)
+
+  @@id([userId, centerId])
+  @@index([centerId])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique // SHA-256 hex of the cookie token
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Center {
+  id               Int                   @id @default(autoincrement())
+  name             String                @unique
+  sortOrder        Int                   @default(0)
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+  villages         Village[]
+  members          Member[]              @relation("MemberPartyCenter")
+  /// Members whose secretariat (الأمانة) is at this center: information only, never scope.
+  committeeMembers Member[]              @relation("MemberCommitteeCenter")
+  activities       Activity[]
+  users            UserCenter[]
+  movesFrom        MemberCenterHistory[] @relation("MoveFromCenter")
+  movesTo          MemberCenterHistory[] @relation("MoveToCenter")
+}
+
+/// القرى / الوحدات الحزبية — per party center. A member's party unit (Member.partyUnitId) is one of these.
+model Village {
+  id             Int                   @id @default(autoincrement())
+  name           String
+  nameNormalized String // for duplicate detection in CSV import
+  centerId       Int
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  center         Center                @relation(fields: [centerId], references: [id], onDelete: Restrict)
+  members        Member[]
+  movesFrom      MemberCenterHistory[] @relation("MoveFromPartyUnit")
+  movesTo        MemberCenterHistory[] @relation("MoveToPartyUnit")
+
+  @@unique([centerId, nameNormalized])
+}
+
+/// Personal origin (محل الإقامة): Egypt's 27 governorates. Loaded by the origin_places migration from
+/// prisma/data/egypt-districts.json (CAPMAS via OCHA, see docs/EGYPT_DISTRICTS.md); Super Admin can edit.
+model OriginGovernorate {
+  id             Int              @id @default(autoincrement())
+  code           String?          @unique @db.VarChar(20) // CAPMAS/OCHA pcode; NULL for entries added in settings
+  name           String           @db.VarChar(100)
+  nameNormalized String           @unique
+  sortOrder      Int              @default(0)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  districts      OriginDistrict[]
+  members        Member[]
+}
+
+enum OriginDistrictType {
+  MARKAZ // مركز
+  QISM // قسم
+  CITY // مدينة
+}
+
+/// Second-level units of a governorate (مركز / قسم / مدينة). Shown as "<type label> <name>".
+model OriginDistrict {
+  id             Int                @id @default(autoincrement())
+  governorateId  Int
+  code           String?            @unique @db.VarChar(20)
+  type           OriginDistrictType
+  name           String             @db.VarChar(100)
+  nameNormalized String
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+  governorate    OriginGovernorate  @relation(fields: [governorateId], references: [id], onDelete: Restrict)
+  members        Member[]
+
+  @@unique([governorateId, type, nameNormalized])
+  @@unique([governorateId, id]) // target of Member's composite FK: the district must belong to the member's governorate
+}
+
+model PartyPosition {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  members   Member[]
+}
+
+/// الأمانات النوعية. Each one exists at the governorate and at every center: the level is on the member.
+model Committee {
+  id              Int      @id @default(autoincrement())
+  name            String   @unique
+  /// Name at center level when it differs (أمانة المحافظة → أمانة المركز); NULL = the same name.
+  centerLevelName String?  @db.VarChar(60)
+  sortOrder       Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  members         Member[]
+}
+
+/// أدوار الأمانة: the member's role inside the secretariat (أمين الأمانة، أمين مساعد، عضو).
+model CommitteeRole {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  members   Member[]
+}
+
+model Member {
+  id                  String           @id @default(cuid()) // non-guessable URL id
+  partyCode           String?          @unique @db.VarChar(20) // optional; unique when filled; text, keeps leading zeros; format = PARTY_CODE_PATTERN
+  fullName            String
+  nameNormalized      String
+  nationalIdEncrypted String // "v1:" + base64(iv|tag|ciphertext)
+  nationalIdHash      String           @unique // HMAC-SHA256 hex
+  nationalIdLast4     String           @db.Char(4)
+  birthDate           DateTime         @db.Date
+  gender              Gender
+  phone               String           @db.VarChar(11)
+  phone2              String?          @db.VarChar(11)
+  // Personal origin (محل الإقامة). Exactly one of originDistrictId / originDistrictOther (CHECK).
+  originGovernorateId Int
+  originDistrictId    Int?
+  originDistrictOther String?          @db.VarChar(100) // "أخرى": free text when the unit is not in the list
+  originVillage       String?          @db.VarChar(100) // free text, not linked to the villages list
+  address             String?          @db.VarChar(200)
+  // Party affiliation. centerId NULL = أمانة المحافظة (governorate level). Party unit needs a center (CHECK).
+  centerId            Int?
+  partyUnitId         Int? // a Village of the party center
+  positionId          Int
+  // Secretariat (الأمانة): none, or secretariat + role (CHECK). committeeCenterId NULL = governorate level.
+  // The level may be any center: information only, never scope (scope = centerId).
+  committeeId         Int?
+  committeeCenterId   Int?
+  committeeRoleId     Int?
+  formType            FormType // نوع الاستمارة
+  email               String?          @db.VarChar(120)
+  // National ID card dates (hidden from Read Only). CHECK: expiry after issue.
+  idIssueDate         DateTime?        @db.Date
+  idExpiryDate        DateTime?        @db.Date
+  maritalStatus       MaritalStatus?
+  militaryStatus      MilitaryStatus? // males only (CHECK: NULL for FEMALE)
+  higherDegrees       String?          @db.VarChar(500)
+  employerAddress     String?          @db.VarChar(200)
+  // Political background: each "no" means its fields are NULL (CHECK constraints).
+  hasPreviousParty    Boolean          @default(false)
+  prevPartyName       String?          @db.VarChar(120)
+  prevPartyJoinDate   DateTime?        @db.Date
+  prevPartyPosition   String?          @db.VarChar(120)
+  prevPartyEndDate    DateTime?        @db.Date
+  wasParliamentMember Boolean          @default(false)
+  parliamentDistrict  String?          @db.VarChar(120)
+  parliamentTerm      String?          @db.VarChar(60)
+  hasAwards           Boolean          @default(false)
+  awardBody           String?          @db.VarChar(200)
+  awardDate           DateTime?        @db.Date
+  // Membership fee (Super Admin / Org Admin only).
+  feeAmount           Decimal?         @db.Decimal(10, 2)
+  feePaidDate         DateTime?        @db.Date
+  feeReceiptNumber    String?          @db.VarChar(40)
+  // ID card images: file names only ("<uuid>.enc"), AES-256-GCM encrypted in ID_CARD_DIR. Never printed or exported.
+  idCardFrontPath     String?
+  idCardBackPath      String?
+  // Attachments received on paper; attIdCopy is also set when both ID card sides are stored.
+  attReceiptCopy      Boolean          @default(false)
+  attIdCopy           Boolean          @default(false)
+  attCouncilCardCopy  Boolean          @default(false)
+  occupationStatus    OccupationStatus
+  jobTitle            String?          @db.VarChar(120)
+  employer            String?          @db.VarChar(120)
+  university          String?          @db.VarChar(120)
+  faculty             String?          @db.VarChar(120)
+  academicYear        Int?             @db.SmallInt // 1–7
+  graduationYear      Int?             @db.SmallInt
+  qualification       String?          @db.VarChar(120)
+  educationLevel      EducationLevel?
+  joinDate            DateTime         @db.Date
+  status              MembershipStatus @default(ACTIVE)
+  photoPath           String? // file name only: "<uuid>.webp"
+  notes               String?          @db.VarChar(500)
+  // Consent: all three set, or all three null (CHECK constraint added in the migration SQL).
+  // Missing consent = consentDate IS NULL. Required on create; may be null after CSV import.
+  consentDate         DateTime?        @db.Date
+  consentMethod       ConsentMethod?
+  consentRecordedById String?
+  createdById         String?
+  updatedById         String?
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
+
+  originGovernorate  OriginGovernorate       @relation(fields: [originGovernorateId], references: [id], onDelete: Restrict)
+  originDistrict     OriginDistrict?         @relation(fields: [originGovernorateId, originDistrictId], references: [governorateId, id], onDelete: Restrict)
+  center             Center?                 @relation("MemberPartyCenter", fields: [centerId], references: [id], onDelete: Restrict)
+  partyUnit          Village?                @relation(fields: [partyUnitId], references: [id], onDelete: Restrict)
+  position           PartyPosition           @relation(fields: [positionId], references: [id], onDelete: Restrict)
+  committee          Committee?              @relation(fields: [committeeId], references: [id], onDelete: Restrict)
+  committeeCenter    Center?                 @relation("MemberCommitteeCenter", fields: [committeeCenterId], references: [id], onDelete: Restrict)
+  committeeRole      CommitteeRole?          @relation(fields: [committeeRoleId], references: [id], onDelete: Restrict)
+  syndicates         MemberSyndicate[]
+  createdBy          User?                   @relation("MemberCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy          User?                   @relation("MemberUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  consentRecordedBy  User?                   @relation("MemberConsentRecordedBy", fields: [consentRecordedById], references: [id], onDelete: Restrict)
+  activities         MemberActivity[]
+  centerHistory      MemberCenterHistory[]
+  changeLog          MemberChangeLog[]
+  correctionRequests DataCorrectionRequest[]
+
+  @@index([nameNormalized(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@index([partyCode(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@index([phone])
+  @@index([centerId, nameNormalized]) // browse + duplicate-name warning
+  @@index([partyUnitId])
+  @@index([originGovernorateId, originDistrictId])
+  @@index([positionId])
+  @@index([committeeId, committeeCenterId])
+  @@index([committeeCenterId])
+  @@index([committeeRoleId])
+  @@index([status])
+  @@index([joinDate])
+  @@index([occupationStatus])
+  @@index([consentDate]) // "consent missing" filter + completeness
+}
+
+// SPEC §6A — written in the same transaction as the member update; never edited or deleted.
+/// عضوية النقابات — 0..n per member.
+model MemberSyndicate {
+  id               Int      @id @default(autoincrement())
+  memberId         String
+  institutionName  String   @db.VarChar(120)
+  membershipNumber String?  @db.VarChar(40)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  member           Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([memberId])
+}
+
+model MemberCenterHistory {
+  id              String   @id @default(cuid())
+  memberId        String
+  fromCenterId    Int? // NULL = أمانة المحافظة
+  toCenterId      Int? // = fromCenterId for a party-unit-only move
+  fromPartyUnitId Int?
+  toPartyUnitId   Int?
+  movedAt         DateTime @default(now())
+  movedById       String
+  reason          String?  @db.VarChar(300) // required by Zod when the center changes
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  member          Member   @relation(fields: [memberId], references: [id], onDelete: Restrict)
+  fromCenter      Center?  @relation("MoveFromCenter", fields: [fromCenterId], references: [id], onDelete: Restrict)
+  toCenter        Center?  @relation("MoveToCenter", fields: [toCenterId], references: [id], onDelete: Restrict)
+  fromPartyUnit   Village? @relation("MoveFromPartyUnit", fields: [fromPartyUnitId], references: [id], onDelete: Restrict)
+  toPartyUnit     Village? @relation("MoveToPartyUnit", fields: [toPartyUnitId], references: [id], onDelete: Restrict)
+  movedBy         User     @relation(fields: [movedById], references: [id], onDelete: Restrict)
+
+  @@index([memberId, movedAt])
+}
+
+// SPEC §6A — one row per changed field. oldValue/newValue ONLY for fields in CHANGE_LOG_VALUE_FIELDS
+// (src/lib/member-history.ts); every other field is stored with both values null.
+model MemberChangeLog {
+  id          String   @id @default(cuid())
+  memberId    String
+  changedById String
+  changedAt   DateTime @default(now())
+  field       String   @db.VarChar(40) // Member field name, e.g. "positionId", "phone"
+  oldValue    String?  @db.VarChar(300) // readable text at change time (position name, not id)
+  newValue    String?  @db.VarChar(300)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  member      Member   @relation(fields: [memberId], references: [id], onDelete: Restrict)
+  changedBy   User     @relation(fields: [changedById], references: [id], onDelete: Restrict)
+
+  @@index([memberId, changedAt])
+}
+
+// SPEC §6B
+model DataCorrectionRequest {
+  id            String           @id @default(cuid())
+  memberId      String
+  requestedAt   DateTime         @default(now())
+  requestedById String
+  description   String           @db.VarChar(1000)
+  status        CorrectionStatus @default(OPEN)
+  handledById   String?
+  handledAt     DateTime?
+  handlingNote  String?          @db.VarChar(500)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  member        Member           @relation(fields: [memberId], references: [id], onDelete: Restrict)
+  requestedBy   User             @relation("CorrectionRequestedBy", fields: [requestedById], references: [id], onDelete: Restrict)
+  handledBy     User?            @relation("CorrectionHandledBy", fields: [handledById], references: [id], onDelete: Restrict)
+
+  @@index([status, requestedAt])
+  @@index([memberId])
+}
+
+model Activity {
+  id          String           @id @default(cuid())
+  title       String           @db.VarChar(200)
+  type        ActivityType
+  date        DateTime         @db.Date
+  centerId    Int? // null = governorate-wide
+  place       String?          @db.VarChar(200)
+  description String?          @db.VarChar(2000)
+  cancelledAt DateTime? // set = "ملغاة": kept in history, no new attendance
+  createdById String
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  center      Center?          @relation(fields: [centerId], references: [id], onDelete: Restrict)
+  createdBy   User             @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  attendees   MemberActivity[]
+
+  @@index([date])
+  @@index([type])
+  @@index([centerId])
+}
+
+model MemberActivity {
+  id                String            @id @default(cuid())
+  memberId          String
+  activityId        String
+  participationRole ParticipationRole @default(ATTENDEE)
+  addedById         String
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  member            Member            @relation(fields: [memberId], references: [id], onDelete: Restrict)
+  activity          Activity          @relation(fields: [activityId], references: [id], onDelete: Restrict)
+  addedBy           User              @relation(fields: [addedById], references: [id], onDelete: Restrict)
+
+  @@unique([memberId, activityId])
+  @@index([activityId])
+  @@index([memberId])
+}
+
+model AuditLog {
+  id         BigInt   @id @default(autoincrement())
+  actorId    String?
+  action     String   @db.VarChar(64) // e.g. "member.update", "nationalId.reveal"
+  entityType String   @db.VarChar(32)
+  entityId   String?
+  summary    String   @db.VarChar(300) // Arabic, never PII (party code allowed)
+  details    Json? // field names, counts, ids — never values
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt // spec: every table; never actually changes — [Q9]
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([actorId, createdAt])
+  @@index([action])
+}
+
+// SPEC §9: history for the completeness card. Filled once a day by the first dashboard visit; counts only.
+// No relation to Center on purpose: old counts stay when an empty center is deleted.
+model CompletenessDaily {
+  day       DateTime @db.Date
+  centerId  Int // 0 = أمانة المحافظة (no center)
+  total     Int
+  complete  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@id([day, centerId])
+}
+
+// IMPLEMENTATION_PLAN Phase 12 B: proof of which encryption keys this database was set up with. One row per key, holding a
+// known value encrypted (or HMAC-hashed) with that key: NEVER the key itself. The app refuses to start, and the restore test
+// fails, when the keys in .env do not open these values. Written by setup:production (and the dev seed); never edited by the app.
+model KeyCheck {
+  name      String   @id @db.VarChar(40) // NATIONAL_ID_KEY, NATIONAL_ID_HMAC_KEY, ID_CARD_IMAGE_KEY
+  value     String   @db.VarChar(200)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

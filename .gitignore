@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+
+# Next.js / build
+.next/
+.next-*/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets — never commit
+.env
+.env.*
+!.env.example
+
+# sensitive data — never commit
+storage/
+backups/
+*.dump
+*.backup
+*.sql.gz
+
+# logs / OS / editor
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# tests
+coverage/
+playwright-report/
+test-results/
+
+# bug bash workspace (screenshots, temporary files)
+.bugbash/
